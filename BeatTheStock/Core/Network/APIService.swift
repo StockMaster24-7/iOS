@@ -46,7 +46,7 @@ final class APIService {
 
     private init() {
         #if DEBUG
-        self.baseURL = "http://localhost:8000/api/v1"
+        self.baseURL = "http://192.168.112.22:8000/api/v1"
         #else
         self.baseURL = "https://api.beatthestock.com/api/v1" // Change for production
         #endif
@@ -121,14 +121,15 @@ final class APIService {
                 throw APIError.unauthorized
 
             case 400...499:
-                // Client error
-                if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
+                if let validationErrors = try? decoder.decode(ValidationErrorResponse.self, from: data) {
+                    let errorMessages = validationErrors.detail.map { "\($0.loc.joined(separator: ".")): \($0.msg)" }.joined(separator: ", ")
+                    throw APIError.serverError(errorMessages)
+                } else if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
                 throw APIError.serverError("Client error: \(httpResponse.statusCode)")
 
             case 500...599:
-                // Server error
                 if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
@@ -160,7 +161,6 @@ final class APIService {
         request.httpMethod = method.rawValue
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        // Add authentication token if required
         if requiresAuth {
             if let token = KeychainManager.shared.getToken() {
                 request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
@@ -196,8 +196,11 @@ final class APIService {
                 throw APIError.unauthorized
 
             case 400...499:
-                // Client error
-                if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
+                // Client error - try validation error first, then simple error
+                if let validationErrors = try? decoder.decode(ValidationErrorResponse.self, from: data) {
+                    let errorMessages = validationErrors.detail.map { "\($0.loc.joined(separator: ".")): \($0.msg)" }.joined(separator: ", ")
+                    throw APIError.serverError(errorMessages)
+                } else if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
                 throw APIError.serverError("Client error: \(httpResponse.statusCode)")
@@ -221,7 +224,17 @@ final class APIService {
     }
 }
 
-// MARK: - Error Response Model
+// MARK: - Error Response Models
 private struct ErrorResponse: Decodable {
     let detail: String
+}
+
+private struct ValidationErrorResponse: Decodable {
+    let detail: [ValidationError]
+}
+
+private struct ValidationError: Decodable {
+    let loc: [String]
+    let msg: String
+    let type: String
 }

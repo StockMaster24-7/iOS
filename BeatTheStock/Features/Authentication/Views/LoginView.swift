@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LoginView: View {
     @StateObject private var viewModel: LoginViewModel
+    @State private var showSignUp: Bool = false
 
     init(authenticationClient: AuthenticationClient) {
         _viewModel = StateObject(wrappedValue: LoginViewModel(authenticationClient: authenticationClient))
@@ -16,6 +17,10 @@ struct LoginView: View {
                 )) {
                     HomeView()
                         .navigationBarBackButtonHidden(true)
+                }
+                .navigationDestination(isPresented: $showSignUp) {
+                    SignUpView(authenticationClient: .live)
+                        .navigationBarHidden(true)
                 }
         }
     }
@@ -34,7 +39,9 @@ struct LoginView: View {
             }
             .padding(.horizontal, AppTokens.Spacing.xxl)
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(AppTokens.Colors.Semantic.bgPrimary)
+        .keyboardAdaptive()
     }
 
     // MARK: - Layout Elements
@@ -239,7 +246,7 @@ struct LoginView: View {
             size: .large,
             isDisabled: viewModel.state.isLoading
         ) {
-            viewModel.send(.createAccountPressed)
+            showSignUp = true
         }
     }
 

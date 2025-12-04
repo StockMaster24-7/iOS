@@ -49,14 +49,42 @@ extension AuthenticationClient {
             }
         },
         signUp: { email, password in
-            // TODO: Replace with actual API endpoint
-            try await Task.sleep(for: .seconds(1))
+            do {
+                let request = RegisterRequest(
+                    email: email,
+                    password: password,
+                    fullName: "User" // Default full name, can be updated later
+                )
+                let userResponse: UserResponse = try await APIService.shared.request(
+                    endpoint: "/auth/register",
+                    method: .post,
+                    body: request,
+                    requiresAuth: false
+                )
 
-            return AuthToken(
-                accessToken: "mock_access_token_\(UUID().uuidString)",
-                refreshToken: "mock_refresh_token_\(UUID().uuidString)",
-                expiresAt: Date().addingTimeInterval(3600)
-            )
+                // After registration, automatically log in to get token
+                let loginRequest = LoginRequest(email: email, password: password)
+                let loginResponse: LoginResponse = try await APIService.shared.request(
+                    endpoint: "/auth/login",
+                    method: .post,
+                    body: loginRequest,
+                    requiresAuth: false
+                )
+
+                // Save token to keychain
+                KeychainManager.shared.saveToken(loginResponse.accessToken)
+
+                // Return auth token
+                return AuthToken(
+                    accessToken: loginResponse.accessToken,
+                    refreshToken: "", // Backend doesn't return refresh token yet
+                    expiresAt: Date().addingTimeInterval(3600) // 1 hour expiry
+                )
+            } catch let error as APIError {
+                throw mapAPIError(error)
+            } catch {
+                throw AuthenticationError.networkError
+            }
         },
         resetPassword: { email in
             // TODO: Replace with actual API endpoint

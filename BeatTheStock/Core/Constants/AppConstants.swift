@@ -6,7 +6,7 @@ enum AppConstants {
     // MARK: - API
     enum API {
         #if DEBUG
-        static let baseURL = "http://192.168.112.22:8000/api/v1"
+        static let baseURL = "http://172.20.10.6:8000/api/v1"
         #else
         static let baseURL = "https://api.beatthestock.com/api/v1"
         #endif

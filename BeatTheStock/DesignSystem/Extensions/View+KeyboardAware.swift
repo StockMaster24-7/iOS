@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import UIKit
 
 extension View {
     func keyboardAdaptive() -> some View {
@@ -8,32 +9,53 @@ extension View {
 }
 
 struct KeyboardAdaptiveModifier: ViewModifier {
-    @State private var keyboardHeight: CGFloat = 0
+    @State private var bottomInset: CGFloat = 0
 
     func body(content: Content) -> some View {
         content
-            .ignoresSafeArea(.keyboard, edges: .bottom)
+            // Keep the system’s keyboard safe area, only add our own extra inset when needed.
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Color.clear
-                    .frame(height: keyboardHeight)
+                    .frame(height: bottomInset)
             }
-            .animation(.easeOut(duration: 0.25), value: keyboardHeight)
-            .onReceive(Publishers.keyboardHeight) { height in
-                keyboardHeight = height
+            .onReceive(Publishers.keyboardIntersectionInset) { inset in
+                withAnimation(.easeOut(duration: 0.25)) {
+                    bottomInset = inset
+                }
             }
     }
 }
 
-extension Publishers {
-    static var keyboardHeight: AnyPublisher<CGFloat, Never> {
-        let willShow = NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)
-            .compactMap { $0.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect }
-            .map { $0.height }
+private extension Publishers {
+    static var keyboardIntersectionInset: AnyPublisher<CGFloat, Never> {
+        let change = NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)
+            .compactMap { notification -> CGFloat? in
+                guard
+                    let endFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
+                    let window = keyWindow()
+                else { return nil }
 
-        let willHide = NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)
+                // Convert to window coordinates and compute overlap with the bottom of the window.
+                let keyboardEnd = window.convert(endFrame, from: nil)
+                let overlap = max(0, window.bounds.maxY - keyboardEnd.minY)
+
+                // Subtract the device bottom safe area to avoid double padding.
+                let inset = max(0, overlap - window.safeAreaInsets.bottom)
+                return inset
+            }
+
+        let hide = NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)
             .map { _ in CGFloat(0) }
 
-        return Publishers.Merge(willShow, willHide)
+        return Publishers.Merge(change, hide)
+            .removeDuplicates()
             .eraseToAnyPublisher()
+    }
+
+    static func keyWindow() -> UIWindow? {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow }
     }
 }

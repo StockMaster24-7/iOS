@@ -6,7 +6,7 @@ enum AppConstants {
     // MARK: - API
     enum API {
         #if DEBUG
-        static let baseURL = "http://localhost:8000/api/v1"
+        static let baseURL = "http://172.20.10.6:8000/api/v1"
         #else
         static let baseURL = "https://api.beatthestock.com/api/v1"
         #endif
@@ -118,19 +118,19 @@ enum AppConstants {
 
     // MARK: - Error Messages
     enum ErrorMessages {
-        static let networkError = "Network connection error. Please check your internet connection."
-        static let serverError = "Server error. Please try again later."
-        static let authenticationError = "Authentication failed. Please log in again."
-        static let validationError = "Please check your input and try again."
-        static let unknownError = "An unknown error occurred. Please try again."
+        static let networkError = String(localized: "Network connection error. Please check your internet connection.")
+        static let serverError = String(localized: "Server error. Please try again later.")
+        static let authenticationError = String(localized: "Authentication failed. Please log in again.")
+        static let validationError = String(localized: "Please check your input and try again.")
+        static let unknownError = String(localized: "An unknown error occurred. Please try again.")
     }
 
     // MARK: - Success Messages
     enum SuccessMessages {
-        static let loginSuccess = "Successfully logged in!"
-        static let registrationSuccess = "Account created successfully!"
-        static let portfolioCreated = "Portfolio created successfully!"
-        static let tradePlaced = "Trade placed successfully!"
+        static let loginSuccess = String(localized: "Successfully logged in!")
+        static let registrationSuccess = String(localized: "Account created successfully!")
+        static let portfolioCreated = String(localized: "Portfolio created successfully!")
+        static let tradePlaced = String(localized: "Trade placed successfully!")
     }
 
     // MARK: - UserDefaults Keys

@@ -1,0 +1,453 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "1 number" : {
+
+    },
+    "1 uppercase letter" : {
+
+    },
+    "Account created successfully!" : {
+
+    },
+    "alex.johnson@example.com" : {
+
+    },
+    "Already have an account?" : {
+
+    },
+    "An account with this email already exists" : {
+
+    },
+    "An unknown error occurred. Please try again." : {
+
+    },
+    "Analyze charts with AI" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysieren Sie Diagramme mit KI"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyze charts with AI"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyze charts with AI"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analiza gráficos con IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysez les graphiques avec l'IA"
+          }
+        }
+      }
+    },
+    "Apple" : {
+
+    },
+    "Apple sign up coming soon" : {
+
+    },
+    "Authentication failed. Please log in again." : {
+
+    },
+    "BeatTheStock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeatTheStock"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeatTheStock"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeatTheStock"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeatTheStock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BeatTheStock"
+          }
+        }
+      }
+    },
+    "By continuing, you agree to Terms & Privacy." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indem Sie fortfahren, stimmen Sie den Bedingungen und Datenschutzrichtlinien zu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By continuing, you agree to Terms & Privacy."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By continuing, you agree to Terms & Privacy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al continuar, aceptas los Términos y Privacidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En continuant, vous acceptez les Conditions et la Confidentialité."
+          }
+        }
+      }
+    },
+    "Confirm password" : {
+
+    },
+    "Create account" : {
+
+    },
+    "Create Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Account"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear cuenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer un compte"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo electrónico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        }
+      }
+    },
+    "Enter your password" : {
+
+    },
+    "Forgot password?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort vergessen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot password?"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot password?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvidaste tu contraseña?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe oublié ?"
+          }
+        }
+      }
+    },
+    "Google" : {
+
+    },
+    "Google sign up coming soon" : {
+
+    },
+    "Invalid email or password" : {
+
+    },
+    "Log In" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log In"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log In"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se connecter"
+          }
+        }
+      }
+    },
+    "Login" : {
+
+    },
+    "Logout" : {
+
+    },
+    "Medium password." : {
+
+    },
+    "Min 8 characters" : {
+
+    },
+    "MySecure" : {
+
+    },
+    "MySecure1" : {
+
+    },
+    "name@example.com" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name@beispiel.com"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name@example.com"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name@example.com"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nombre@ejemplo.com"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nom@exemple.com"
+          }
+        }
+      }
+    },
+    "Network connection error. Please check your internet connection." : {
+
+    },
+    "Network error. Please try again." : {
+
+    },
+    "or sign up with" : {
+
+    },
+    "Password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe"
+          }
+        }
+      }
+    },
+    "Password does not meet requirements" : {
+
+    },
+    "Password must be at least 8 characters" : {
+
+    },
+    "Password reset email sent. Please check your inbox." : {
+
+    },
+    "Passwords do not match" : {
+
+    },
+    "Please agree to Terms of Service and Privacy Policy" : {
+
+    },
+    "Please check your input and try again." : {
+
+    },
+    "Please enter a valid email address" : {
+
+    },
+    "Please enter your email address" : {
+
+    },
+    "Please fill in all fields" : {
+
+    },
+    "Portfolio created successfully!" : {
+
+    },
+    "Server error. Please try again later." : {
+
+    },
+    "Sign up to continue." : {
+
+    },
+    "Strong password." : {
+
+    },
+    "Successfully logged in!" : {
+
+    },
+    "Trade placed successfully!" : {
+
+    },
+    "We'll send confirmations to this address." : {
+
+    },
+    "Weak password." : {
+
+    },
+    "Welcome to BeatTheStock!" : {
+
+    },
+    "You're successfully logged in" : {
+
+    }
+  },
+  "version" : "1.0"
+}

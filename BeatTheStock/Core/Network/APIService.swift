@@ -46,7 +46,7 @@ final class APIService {
 
     private init() {
         #if DEBUG
-        self.baseURL = "http://localhost:8000/api/v1"
+        self.baseURL = "http://172.20.10.6:8000/api/v1"
         #else
         self.baseURL = "https://api.beatthestock.com/api/v1" // Change for production
         #endif
@@ -58,7 +58,48 @@ final class APIService {
 
         self.decoder = JSONDecoder()
         self.decoder.keyDecodingStrategy = .convertFromSnakeCase
-        self.decoder.dateDecodingStrategy = .iso8601
+        self.decoder.dateDecodingStrategy = .custom { decoder in
+            let container = try decoder.singleValueContainer()
+            let dateString = try container.decode(String.self)
+
+            // Try ISO8601 with fractional seconds
+            let iso8601Formatter = ISO8601DateFormatter()
+            iso8601Formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            if let date = iso8601Formatter.date(from: dateString) {
+                return date
+            }
+
+            // Try ISO8601 without fractional seconds
+            iso8601Formatter.formatOptions = [.withInternetDateTime]
+            if let date = iso8601Formatter.date(from: dateString) {
+                return date
+            }
+
+            // Try common date formats
+            let formatters = [
+                "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+                "yyyy-MM-dd'T'HH:mm:ss.SSSZ",
+                "yyyy-MM-dd'T'HH:mm:ssZ",
+                "yyyy-MM-dd'T'HH:mm:ss",
+                "yyyy-MM-dd HH:mm:ss"
+            ]
+
+            let dateFormatter = DateFormatter()
+            dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+            dateFormatter.timeZone = TimeZone(secondsFromGMT: 0)
+
+            for format in formatters {
+                dateFormatter.dateFormat = format
+                if let date = dateFormatter.date(from: dateString) {
+                    return date
+                }
+            }
+
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Cannot decode date from: \(dateString)"
+            )
+        }
 
         self.encoder = JSONEncoder()
         self.encoder.keyEncodingStrategy = .convertToSnakeCase
@@ -121,14 +162,15 @@ final class APIService {
                 throw APIError.unauthorized
 
             case 400...499:
-                // Client error
-                if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
+                if let validationErrors = try? decoder.decode(ValidationErrorResponse.self, from: data) {
+                    let errorMessages = validationErrors.detail.map { "\($0.loc.joined(separator: ".")): \($0.msg)" }.joined(separator: ", ")
+                    throw APIError.serverError(errorMessages)
+                } else if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
                 throw APIError.serverError("Client error: \(httpResponse.statusCode)")
 
             case 500...599:
-                // Server error
                 if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
@@ -160,7 +202,6 @@ final class APIService {
         request.httpMethod = method.rawValue
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-        // Add authentication token if required
         if requiresAuth {
             if let token = KeychainManager.shared.getToken() {
                 request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
@@ -196,8 +237,11 @@ final class APIService {
                 throw APIError.unauthorized
 
             case 400...499:
-                // Client error
-                if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
+                // Client error - try validation error first, then simple error
+                if let validationErrors = try? decoder.decode(ValidationErrorResponse.self, from: data) {
+                    let errorMessages = validationErrors.detail.map { "\($0.loc.joined(separator: ".")): \($0.msg)" }.joined(separator: ", ")
+                    throw APIError.serverError(errorMessages)
+                } else if let errorMessage = try? decoder.decode(ErrorResponse.self, from: data) {
                     throw APIError.serverError(errorMessage.detail)
                 }
                 throw APIError.serverError("Client error: \(httpResponse.statusCode)")
@@ -221,7 +265,17 @@ final class APIService {
     }
 }
 
-// MARK: - Error Response Model
+// MARK: - Error Response Models
 private struct ErrorResponse: Decodable {
     let detail: String
+}
+
+private struct ValidationErrorResponse: Decodable {
+    let detail: [ValidationError]
+}
+
+private struct ValidationError: Decodable {
+    let loc: [String]
+    let msg: String
+    let type: String
 }

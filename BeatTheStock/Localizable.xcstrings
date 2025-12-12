@@ -136,6 +136,12 @@
         }
       }
     },
+    "Clear" : {
+
+    },
+    "Clear Recent" : {
+
+    },
     "Confirm password" : {
 
     },
@@ -177,6 +183,9 @@
         }
       }
     },
+    "Done" : {
+
+    },
     "Email" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -215,6 +224,9 @@
     "Enter your password" : {
 
     },
+    "Failed" : {
+
+    },
     "Forgot password?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -250,6 +262,9 @@
         }
       }
     },
+    "Get Started" : {
+
+    },
     "Google" : {
 
     },
@@ -257,6 +272,9 @@
 
     },
     "Invalid email or password" : {
+
+    },
+    "Loading..." : {
 
     },
     "Log In" : {
@@ -353,6 +371,9 @@
     "Network error. Please try again." : {
 
     },
+    "Next" : {
+
+    },
     "or sign up with" : {
 
     },
@@ -418,13 +439,40 @@
     "Please fill in all fields" : {
 
     },
+    "Popular Stocks" : {
+
+    },
     "Portfolio created successfully!" : {
+
+    },
+    "Recent Searches" : {
+
+    },
+    "Retry" : {
+
+    },
+    "Search Stocks" : {
+
+    },
+    "Search stocks..." : {
+
+    },
+    "Search ticker or company" : {
+
+    },
+    "Searching..." : {
 
     },
     "Server error. Please try again later." : {
 
     },
     "Sign up to continue." : {
+
+    },
+    "Skip" : {
+
+    },
+    "Stock Market Analysis" : {
 
     },
     "Strong password." : {
@@ -440,12 +488,6 @@
 
     },
     "Weak password." : {
-
-    },
-    "Welcome to BeatTheStock!" : {
-
-    },
-    "You're successfully logged in" : {
 
     }
   },

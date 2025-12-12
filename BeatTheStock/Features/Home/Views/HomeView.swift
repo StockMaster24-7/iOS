@@ -2,77 +2,111 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var showingSearch = false
+    @State private var recentSearches: [String] = []
 
     var body: some View {
         NavigationView {
-            ZStack {
-                backgroundView
-                contentView
+            ScrollView {
+                VStack(spacing: 24) {
+                    headerSection
+                    searchButton
+                    recentSearchesSection
+                    PopularStocksView()
+                    Spacer(minLength: 40)
+                    logoutButton
+                }
+                .padding()
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .background(AppTokens.Colors.Semantic.bgPrimary)
+            .navigationTitle("BeatTheStock")
+            .navigationBarTitleDisplayMode(.large)
+            .sheet(isPresented: $showingSearch) {
+                StockSearchView()
+            }
+            .onAppear {
+                loadRecentSearches()
+            }
         }
     }
 
-    // MARK: - Main Layout
+    // MARK: - Components
 
-    private var backgroundView: some View {
-        AppTokens.Colors.Semantic.bgPrimary
-            .ignoresSafeArea()
-    }
+    private var headerSection: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "chart.line.uptrend.xyaxis")
+                .font(.system(size: 50))
+                .foregroundColor(AppTokens.Colors.Core.darkGreen)
 
-    private var contentView: some View {
-        VStack(spacing: AppTokens.Spacing.xxl) {
-            topSpacer
-            successIcon
-            welcomeSection
-            bottomSpacer
-            logoutButton
+            Text("Stock Market Analysis")
+                .font(.title2)
+                .fontWeight(.semibold)
+                .foregroundColor(AppTokens.Colors.Semantic.textPrimary)
         }
-        .padding(AppTokens.Spacing.xxl)
+        .padding(.top, 20)
     }
 
-    // MARK: - Layout Elements
-
-    private var topSpacer: some View {
-        Spacer()
-    }
-
-    private var bottomSpacer: some View {
-        Spacer()
-    }
-
-    // MARK: - Success Icon
-
-    private var successIcon: some View {
-        Image(systemName: "chart.line.uptrend.xyaxis")
-            .font(.system(size: 80))
-            .foregroundColor(AppTokens.Colors.Core.darkGreen)
-    }
-
-    // MARK: - Welcome Section
-
-    private var welcomeSection: some View {
-        VStack(spacing: AppTokens.Spacing.md) {
-            welcomeTitle
-            welcomeSubtitle
+    private var searchButton: some View {
+        Button {
+            showingSearch = true
+        } label: {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(.gray)
+                Text("Search stocks...")
+                    .foregroundColor(.gray)
+                Spacer()
+            }
+            .padding()
+            .background(Color(.systemGray6))
+            .cornerRadius(10)
         }
     }
 
-    private var welcomeTitle: some View {
-        Text(String(localized: "Welcome to BeatTheStock!"))
-            .textStyle(AppText.h1)
-            .foregroundColor(AppTokens.Colors.Semantic.textPrimary)
-            .multilineTextAlignment(.center)
+    @ViewBuilder
+    private var recentSearchesSection: some View {
+        if !recentSearches.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Recent Searches")
+                        .font(.headline)
+                    Spacer()
+                    Button("Clear") {
+                        clearRecentSearches()
+                    }
+                    .font(.caption)
+                    .foregroundColor(.blue)
+                }
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(recentSearches, id: \.self) { ticker in
+                            recentSearchChip(ticker: ticker)
+                        }
+                    }
+                }
+            }
+        }
     }
 
-    private var welcomeSubtitle: some View {
-        Text(String(localized: "You're successfully logged in"))
-            .textStyle(AppText.body)
-            .foregroundColor(AppTokens.Colors.Semantic.textSecondary)
-            .multilineTextAlignment(.center)
+    private func recentSearchChip(ticker: String) -> some View {
+        Button {
+            print("Selected: \(ticker)")
+        } label: {
+            HStack(spacing: 4) {
+                Text(ticker)
+                    .font(.subheadline)
+                    .fontWeight(.medium)
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Color(.systemGray6))
+            .cornerRadius(8)
+        }
+        .foregroundColor(.primary)
     }
-
-    // MARK: - Action Buttons
 
     private var logoutButton: some View {
         AppButton(
@@ -83,10 +117,18 @@ struct HomeView: View {
         ) {
             handleLogout()
         }
-        .padding(.bottom, AppTokens.Spacing.huge)
     }
 
     // MARK: - Actions
+
+    private func loadRecentSearches() {
+        recentSearches = UserDefaultsManager.shared.recentSearches
+    }
+
+    private func clearRecentSearches() {
+        UserDefaultsManager.shared.clearRecentSearches()
+        loadRecentSearches()
+    }
 
     private func handleLogout() {
         clearAuthenticationData()
